@@ -894,5 +894,34 @@
     "text": "76ers to win"
    }
   ]
+ },
+ {
+  "id": "riley-3",
+  "friend": "Riley",
+  "date": "2026-12-25",
+  "book": "Fliff +100",
+  "stake": 247.68,
+  "payout": 495.36,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook",
+    "side": "over",
+    "line": 99.5,
+    "stat": "rushing.rushingYards+receiving.receivingYards",
+    "text": "James Cook 100+ rushing + receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "ml",
+    "pick": "away",
+    "text": "Bills to win"
+   }
+  ]
  }
 ]
