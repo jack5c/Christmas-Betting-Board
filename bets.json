@@ -923,5 +923,45 @@
     "text": "Bills to win"
    }
   ]
+ },
+ {
+  "id": "jack-4",
+  "friend": "Jack",
+  "date": "2026-12-25",
+  "book": "DraftKings +481 boosted",
+  "stake": 5,
+  "payout": 29.05,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "James Cook anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Khalil Shakir",
+    "side": "over",
+    "line": 59.5,
+    "stat": "receiving.receivingYards",
+    "text": "Khalil Shakir 60+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "ml",
+    "pick": "away",
+    "text": "Bills to win"
+   }
+  ]
  }
 ]
