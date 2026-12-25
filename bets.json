@@ -677,5 +677,58 @@
     "text": "Jayson Tatum 35+ points + rebounds + assists"
    }
   ]
+ },
+ {
+  "friend": "Riley",
+  "date": "2026-12-25",
+  "id": "riley-1",
+  "book": "Fliff +290",
+  "stake": 58.38,
+  "payout": 227.68,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "D'Andre Swift",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "D'Andre Swift anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Matthew Golden",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Matthew Golden anytime TD"
+   }
+  ]
+ },
+ {
+  "friend": "Riley",
+  "date": "2026-12-25",
+  "id": "riley-2",
+  "book": "Fliff +100 boosted",
+  "stake": 10,
+  "payout": 20,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Caleb Williams",
+    "side": "over",
+    "line": 0.5,
+    "stat": "passing.completions",
+    "text": "Caleb Williams 1+ completions"
+   }
+  ]
  }
 ]
