@@ -876,5 +876,23 @@
     "text": "Bears -2.5"
    }
   ]
+ },
+ {
+  "id": "nick-3",
+  "friend": "Nick",
+  "date": "2026-12-25",
+  "book": "DraftKings -101",
+  "stake": 60,
+  "payout": 119.4,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909099",
+    "game": "PHI @ LAL",
+    "type": "ml",
+    "pick": "away",
+    "text": "76ers to win"
+   }
+  ]
  }
 ]
