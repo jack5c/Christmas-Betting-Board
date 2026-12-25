@@ -31,12 +31,17 @@ h1{font-size:clamp(23px,2.7vw,32px);font-weight:900;letter-spacing:-.025em;line-
 .live{color:#fff;font-weight:700;white-space:nowrap}
 .live::before,.dot::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#ff3b52;animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #ff3b5299}70%,100%{box-shadow:0 0 0 7px #ff3b5200}}
-#people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:32px 24px;padding:28px 32px 48px;align-items:start;max-width:1640px}
-.who{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+#people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px 24px;padding:24px 32px 48px;align-items:start;max-width:1640px}
+.who{display:flex;align-items:center;gap:12px;width:100%;height:auto;min-height:72px;padding:12px 14px;border-radius:16px;background:var(--card);text-align:left;font-size:15px}
+.who[aria-expanded=true]{margin-bottom:12px;background:var(--card2)}
+.who>span:nth-child(2){flex:1}
+.chev{flex:none;width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.who[aria-expanded=true] .chev{transform:rotate(180deg)}
+#people>section>h2{margin:0}
 .av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:800;background:linear-gradient(140deg,#d5284a,#8f1226)}
-h2{font-size:23px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.1;overflow-wrap:anywhere}
-.who small{font-size:13px;color:var(--soft)}
-.net{margin-left:auto;font-size:27px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:var(--soft)}
+h2{font:inherit}.name{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.1;overflow-wrap:anywhere}
+.who small{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:var(--soft)}.who small .good{color:var(--good)}.who small .bad{color:var(--bad)}
+.net{flex:none;font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:var(--soft)}
 .net.up{color:var(--good)}.net.down{color:var(--bad)}
 .slip{background:var(--card);border-radius:16px;margin-bottom:16px;overflow:hidden}
 .top{display:flex;align-items:center;gap:10px;padding:13px 16px;background:var(--card2)}
@@ -63,7 +68,7 @@ h2{font-size:23px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.1
 .foot{display:flex;justify-content:space-between;padding:12px 16px 14px;font-size:13px;color:var(--soft)}
 .foot b{display:block;font-size:17px;font-weight:800;color:var(--ink)}.foot span+span{text-align:right}
 .empty{max-width:34em;font-size:17px;color:var(--soft)}
-@media(max-width:600px){header{padding:16px}#stat{margin:0}#games{padding:16px 16px 0}#people{padding:24px 16px 40px}#note{padding:10px 16px}.game{flex-basis:180px}}
+@media(max-width:600px){header{padding:16px}#stat{margin:0}#games{padding:16px 16px 0}#people{padding:16px 16px 40px;gap:10px}#note{padding:10px 16px}.game{flex-basis:180px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><h1>CT Christmas Betting Board</h1>
@@ -823,6 +828,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=
 const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});
 const sign=n=>n>0?"+"+n:""+n,cap=s=>s[0].toUpperCase()+s.slice(1),norm=s=>String(s).normalize("NFD").replace(/[^a-z ]/gi,"").toLowerCase().replace(/ (jr|sr|ii|iii|iv)$/,"").trim();
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,"0")).join("-");
+const VERSION=2,opened=new Set((()=>{try{return JSON.parse(localStorage.getItem("betboard.open"))||[]}catch{return[]}})());
 let bets=BETS,events={},boxes={},day=iso(new Date()),timer,busy=false,failed=0,last=null;
 const days=()=>[...new Set([...bets.map(b=>b.date),iso(new Date())])].sort();
 
@@ -891,10 +897,12 @@ function render(){
  $("games").innerHTML=ids.map(x=>events[x]).sort((a,b)=>rank(a)-rank(b)||a.start.localeCompare(b.start)).map(e=>{
   const row=(t,o)=>`<div class="${e.done&&t.score<o.score?"lost":""}">${badge(t)}<span>${esc(t.name)}</span>${e.state==="pre"?"":`<b>${t.score}</b>`}</div>`;
   return`<article class="game"><small>${e.state==="in"?`<span class="live">${esc(e.detail)}</span>`:esc(e.state==="pre"?at(e.start):e.detail)}</small>${row(e.away,e.home)}${row(e.home,e.away)}</article>`}).join("");
+ const held=document.activeElement?.dataset?.who;
  $("people").innerHTML=[...new Set(mine.map(b=>b.friend))].map(f=>{
-  let net=0,alive=0;const slips=mine.filter(b=>b.friend===f).map(b=>{
+  let net=0,alive=0;const tally={},slips=mine.filter(b=>b.friend===f).map(b=>{
    const gs=b.legs.map((l,n)=>grade(l)),s=betState(gs),pushed=!b.adjusted&&gs.some(g=>g.s==="push");
    if(s==="won"&&!pushed)net+=b.payout-(b.bonus?0:b.stake);else if(s==="lost")net-=b.bonus?0:b.stake;else if(s!=="push"&&s!=="won")alive++;
+   tally[s]=(tally[s]||0)+1;
    const hit=gs.filter(g=>g.s==="won").length;
    const on=b.legs.map(l=>events[l.event]?.state==="in"),[,book,odds,boost]=b.book.match(/^(.*?)\s*([+-]\d+)?\s*(boosted)?$/);
    return`<article class="slip"><div class="top ${s==="won"||s==="lost"?s:TONE[s]||""}"><span class="tag ${s!=="won"&&s!=="lost"&&on.some(Boolean)?"dot":""}">${NAME[s]}</span><small>${b.legs.length>1?`${hit} of ${b.legs.length} hit`:esc(book)}</small><span class="odds ${boost?"boost":""}">${esc(odds||book)}${boost?" boost":""}</span></div>`+
@@ -903,10 +911,12 @@ function render(){
     (g.val!=null?`<div class="bar"><i class="${t} ${w?"":"zero"}" style="width:${w}%"></i></div>`:"")+
     `<div class="sub"><span>${on[n]?`<span class="live">${esc(events[l.event].detail)}</span> `:""}${esc(l.game||"")}</span><strong class="${t}">${esc(g.say)}</strong></div></div></div>`}).join("")+
    `<div class="foot"><span>${b.bonus?"Bonus bet":"Bet"}<b>${money(b.stake)}</b></span><span>${s==="push"?"Stake back":s==="won"?"Paid":"To pay"}<b>${s==="push"?money(b.stake):pushed?"Reduced":money(b.payout)}</b></span></div></article>`}).join("");
-  return`<section><div class="who"><span class="av" aria-hidden="true">${esc(f[0])}</span><div><h2>${esc(f)}</h2><small>${alive?`${alive} open`:"All settled"}</small></div><span class="net ${net>0?"up":net<0?"down":""}">${net>0?"+":net<0?"−":""}${money(Math.abs(net))}</span></div>${slips}</section>`}).join("")
+  const sum=[["won","won"],["good","ahead"],["bad","behind"],["even","in play"],["check","to check"],["push","push"],["pre","upcoming"],["lost","lost"]].filter(([k])=>tally[k]).map(([k,w])=>`<span class="${TONE[k]||""}">${tally[k]} ${w}</span>`).join(", "),isOpen=opened.has(f);
+  return`<section><h2><button class="who" data-who="${esc(f)}" aria-expanded="${isOpen}"><span class="av" aria-hidden="true">${esc(f[0])}</span><span><span class="name">${esc(f)}</span><small>${sum}</small></span><span class="net ${net>0?"up":net<0?"down":""}">${net>0?"+":net<0?"−":""}${money(Math.abs(net))}</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg></button></h2><div ${isOpen?"":"hidden"}>${slips}</div></section>`}).join("")
   ||`<p class="empty">No bets on the board for this day yet.</p>`;
  const legs=mine.flatMap(b=>b.legs.map(l=>grade(l).s)),C=["#ff4b4b","#ffd24a","#4be08a","#58b7ff","#ff8a3d"],k=Math.max(legs.length,1),reps=Math.ceil(40/k);
  $("lights").innerHTML=Array.from({length:k*reps},(_,n)=>{const g=legs[n%k];return`<span class="${g==="lost"?"out":g==="won"?"won":""}" style="--c:${C[n%5]}"><i></i></span>`}).join("");
+ if(held)[...document.querySelectorAll(".who")].find(b=>b.dataset.who===held)?.focus({preventScroll:true});
  if(failed&&!last)$("note").textContent="Scores can't load right now. Check your connection. If this is a preview, open the page in Chrome or Safari instead.";
  else if(failed)$("note").textContent="The last score update failed, so these numbers may be behind. Trying again shortly.";
  else $("note").textContent=mine.some(b=>b.sample)?"These are sample bets on real games.":"";
@@ -915,7 +925,9 @@ function render(){
 async function get(u){let t;const late=new Promise((_,no)=>{t=setTimeout(()=>no(Error("Timed out")),15000)});
  try{return await Promise.race([fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}),late])}finally{clearTimeout(t)}}
 // on the shared site, new bets come from bets.json, so open pages pick them up by themselves
-async function pull(){if(!location.protocol.startsWith("http"))return;try{const a=await get("bets.json?t="+Date.now());if(Array.isArray(a))bets=a}catch(e){console.warn("Bets not refreshed",e)}}
+async function pull(){if(!location.protocol.startsWith("http"))return;try{const a=await get("bets.json?t="+Date.now());if(Array.isArray(a))bets=a}catch(e){console.warn("Bets not refreshed",e)}
+ // when the page design changes, open pages reload themselves once
+ try{const v=(await get("version.json?t="+Date.now())).version;if(v>VERSION&&sessionStorage.getItem("betboard.v")!=v){sessionStorage.setItem("betboard.v",v);location.reload()}}catch{}}
 async function tick(){
  if(busy)return;busy=true;clearTimeout(timer);await pull();const want=day,legs=bets.filter(b=>b.date===want).flatMap(b=>b.legs).filter(l=>L[l.league]&&l.event);
  try{if(legs.length){
@@ -929,6 +941,8 @@ async function tick(){
  const live=legs.some(l=>events[l.event]?.state==="in");if(!document.hidden)timer=setTimeout(tick,failed?30000:live?20000:60000)}
 document.addEventListener("visibilitychange",()=>{clearTimeout(timer);if(!document.hidden)tick()});
 const go=n=>{const d=days(),x=d[d.indexOf(day)+n];if(x){day=x;render();tick()}};
+$("people").addEventListener("click",e=>{const b=e.target.closest("[data-who]");if(!b)return;const f=b.dataset.who,on=!opened.has(f);
+ on?opened.add(f):opened.delete(f);b.setAttribute("aria-expanded",on);b.parentElement.nextElementSibling.hidden=!on;try{localStorage.setItem("betboard.open",JSON.stringify([...opened]))}catch{}});
 $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
 if(!bets.some(b=>b.date===day)&&bets.length&&!bets.some(b=>b.date>day))day=days().filter(d=>bets.some(b=>b.date===d)).pop();
 render();tick();
