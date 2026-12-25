@@ -14,7 +14,7 @@ button:disabled{opacity:.3;cursor:default}
 header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding:18px 32px;background:linear-gradient(100deg,#7d0f22,#b81c35 55%,#8f1226)}
 h1{font-size:clamp(23px,2.7vw,32px);font-weight:900;letter-spacing:-.025em;line-height:1.05;margin:0}
 #total{display:flex;align-items:center;gap:10px;background:#0a1a13;border-radius:99px;padding:8px 18px;font-size:14px;color:var(--soft)}
-#total b{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}#total .up{color:var(--good)}#total .down{color:var(--bad)}
+#total b{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}#total hr{width:1px;height:20px;margin:0 6px;border:0;background:#ffffff2e}#total .up{color:var(--good)}#total .down{color:var(--bad)}
 #stat{margin-left:auto;font-size:14px;color:#ffe3e6}
 #lights{display:flex;overflow:hidden;background:#04100b;height:30px}
 #lights span{flex:1 0 34px;height:9px;border-bottom:1.5px solid #2b4a3b;border-radius:0 0 50% 50%;position:relative}
@@ -86,11 +86,11 @@ a.game:hover{background:var(--card2)}
 .dead{opacity:.5}.none{color:var(--soft);margin:22px 0 0}
 [hidden]{display:none!important}
 .empty{max-width:34em;font-size:17px;color:var(--soft)}
-@media(max-width:600px){header{padding:16px;gap:10px 8px}h1{width:100%}#total{padding:6px 14px;gap:8px;font-size:13px}#total b{font-size:20px}#stat{margin:0 0 0 auto;font-size:13px}#games{padding:16px 16px 0}#people{padding:16px 16px 40px;gap:10px}#game{padding:10px 16px 40px}.big{padding:18px 14px;gap:8px}.side{flex-direction:column!important;gap:8px;text-align:center}.side b{margin:0!important}#note{padding:10px 16px}.game{flex-basis:180px}}
+@media(max-width:600px){header{padding:16px;gap:10px 8px}h1{width:100%}#total{padding:6px 14px;gap:7px;font-size:13px;white-space:nowrap}#total b{font-size:18px}#total hr{margin:0 3px}#stat{margin:0;font-size:13px}#games{padding:16px 16px 0}#people{padding:16px 16px 40px;gap:10px}#game{padding:10px 16px 40px}.big{padding:18px 14px;gap:8px}.side{flex-direction:column!important;gap:8px;text-align:center}.side b{margin:0!important}#note{padding:10px 16px}.game{flex-basis:180px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><h1>CT Christmas Betting Board</h1>
-<div id="total" role="status"><span>Group total</span><b>$0</b></div>
+<div id="total"><span>Group total</span><b id="gnet">$0</b><hr><span>Total bet</span><b id="gbet">$0</b></div>
 <span id="stat" role="status">Loading scores</span></header>
 <div id="lights" aria-hidden="true"></div>
 <div id="note"></div><section id="games" aria-label="Games"></section><main id="people"></main><main id="game" hidden></main>
@@ -992,7 +992,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=
 const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});
 const sign=n=>n>0?"+"+n:""+n,cap=s=>s[0].toUpperCase()+s.slice(1),norm=s=>String(s).normalize("NFD").replace(/[^a-z ]/gi,"").toLowerCase().replace(/ (jr|sr|ii|iii|iv)$/,"").trim();
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,"0")).join("-");
-const VERSION=6,opened=new Set((()=>{try{return JSON.parse(localStorage.getItem("betboard.open"))||[]}catch{return[]}})());
+const VERSION=7,opened=new Set((()=>{try{return JSON.parse(localStorage.getItem("betboard.open"))||[]}catch{return[]}})());
 let bets=BETS,events={},boxes={},day=iso(new Date()),timer,busy=false,failed=0,last=null;
 const days=()=>[...new Set([...bets.map(b=>b.date),iso(new Date())])].sort();
 
@@ -1113,7 +1113,7 @@ function render(){
   ||`<p class="empty">No bets on the board for this day yet.</p>`;
  const legs=mine.flatMap(b=>b.legs.map(l=>grade(l).s)),C=["#ff4b4b","#ffd24a","#4be08a","#58b7ff","#ff8a3d"],k=Math.max(legs.length,1),reps=Math.ceil(40/k);
  $("lights").innerHTML=Array.from({length:k*reps},(_,n)=>{const g=legs[n%k];return`<span class="${g==="lost"?"out":g==="won"?"won":""}" style="--c:${C[n%5]}"><i></i></span>`}).join("");
- all=Math.round(all*100)/100;const tb=$("total").querySelector("b");tb.textContent=(all>0?"+":all<0?"−":"")+money(Math.abs(all));tb.className=all>0?"up":all<0?"down":"";
+ all=Math.round(all*100)/100;const tb=$("gnet");$("gbet").textContent=money(Math.round(mine.reduce((n,b)=>n+(b.bonus?0:b.stake),0)*100)/100);tb.textContent=(all>0?"+":all<0?"−":"")+money(Math.abs(all));tb.className=all>0?"up":all<0?"down":"";
  if(held)[...document.querySelectorAll(".who")].find(b=>b.dataset.who===held)?.focus({preventScroll:true});
  if(failed&&!last)$("note").textContent="Scores can't load right now. Check your connection. If this is a preview, open the page in Chrome or Safari instead.";
  else if(failed)$("note").textContent="The last score update failed, so these numbers may be behind. Trying again shortly.";
