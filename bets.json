@@ -488,5 +488,103 @@
     "text": "Jaxon Smith-Njigba 90+ receiving yards"
    }
   ]
+ },
+ {
+  "id": "ben-1",
+  "friend": "Ben",
+  "date": "2026-12-25",
+  "book": "Kalshi",
+  "stake": 2.37,
+  "payout": 316.45,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Christian Watson",
+    "side": "over",
+    "line": 69.5,
+    "stat": "receiving.receivingYards",
+    "text": "Christian Watson 70+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Matthew Golden",
+    "side": "over",
+    "line": 69.5,
+    "stat": "receiving.receivingYards",
+    "text": "Matthew Golden 70+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Caleb Williams",
+    "side": "over",
+    "line": 19.5,
+    "stat": "rushing.rushingYards",
+    "text": "Caleb Williams 20+ rushing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook",
+    "side": "over",
+    "line": 99.5,
+    "stat": "rushing.rushingYards+receiving.receivingYards",
+    "text": "James Cook 100+ rushing + receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Jonah Coleman",
+    "side": "over",
+    "line": 49.5,
+    "stat": "rushing.rushingYards",
+    "text": "Jonah Coleman 50+ rushing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Konata Mumpfield",
+    "side": "over",
+    "line": 39.5,
+    "stat": "receiving.receivingYards",
+    "text": "Konata Mumpfield 40+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Jaxon Smith-Njigba",
+    "side": "over",
+    "line": 99.5,
+    "stat": "receiving.receivingYards",
+    "text": "Jaxon Smith-Njigba 100+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Blake Corum",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Blake Corum anytime TD"
+   }
+  ]
  }
 ]
