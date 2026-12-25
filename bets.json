@@ -730,5 +730,56 @@
     "text": "Caleb Williams 1+ completions"
    }
   ]
+ },
+ {
+  "id": "ben-2",
+  "friend": "Ben",
+  "date": "2026-12-25",
+  "book": "Kalshi",
+  "stake": 2,
+  "payout": 18.99,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909098",
+    "game": "MIA @ BOS",
+    "type": "prop",
+    "player": "Sam Hauser",
+    "side": "over",
+    "line": 1.5,
+    "stat": "threePointFieldGoalsMade",
+    "text": "Sam Hauser 2+ threes"
+   },
+   {
+    "league": "nba",
+    "event": "401909098",
+    "game": "MIA @ BOS",
+    "type": "ml",
+    "pick": "home",
+    "text": "Celtics to win"
+   },
+   {
+    "league": "nba",
+    "event": "401909098",
+    "game": "MIA @ BOS",
+    "type": "prop",
+    "player": "Giannis Antetokounmpo",
+    "side": "over",
+    "line": 24.5,
+    "stat": "points",
+    "text": "Giannis Antetokounmpo 25+ points"
+   },
+   {
+    "league": "nba",
+    "event": "401909098",
+    "game": "MIA @ BOS",
+    "type": "prop",
+    "player": "Jayson Tatum",
+    "side": "over",
+    "line": 7.5,
+    "stat": "rebounds",
+    "text": "Jayson Tatum 8+ rebounds"
+   }
+  ]
  }
 ]
