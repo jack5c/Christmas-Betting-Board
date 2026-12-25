@@ -637,5 +637,45 @@
     "text": "D'Andre Swift 60+ rushing + receiving yards"
    }
   ]
+ },
+ {
+  "id": "daniel-2",
+  "friend": "Daniel",
+  "date": "2026-12-25",
+  "book": "DraftKings +108 boosted",
+  "stake": 15,
+  "payout": 29.37,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909098",
+    "game": "MIA @ BOS",
+    "type": "ml",
+    "pick": "home",
+    "text": "Celtics to win"
+   },
+   {
+    "league": "nba",
+    "event": "401909098",
+    "game": "MIA @ BOS",
+    "type": "prop",
+    "player": "Giannis Antetokounmpo",
+    "side": "over",
+    "line": 29.5,
+    "stat": "points+rebounds+assists",
+    "text": "Giannis Antetokounmpo 30+ points + rebounds + assists"
+   },
+   {
+    "league": "nba",
+    "event": "401909098",
+    "game": "MIA @ BOS",
+    "type": "prop",
+    "player": "Jayson Tatum",
+    "side": "over",
+    "line": 34.5,
+    "stat": "points+rebounds+assists",
+    "text": "Jayson Tatum 35+ points + rebounds + assists"
+   }
+  ]
  }
 ]
