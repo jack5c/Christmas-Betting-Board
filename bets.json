@@ -1,0 +1,492 @@
+[
+ {
+  "id": "nick-1",
+  "friend": "Nick",
+  "date": "2026-12-25",
+  "book": "DraftKings +630",
+  "stake": 20,
+  "payout": 146.03,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Kyle Monangai",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Kyle Monangai anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Christian Watson",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Christian Watson anytime TD"
+   },
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "ml",
+    "pick": "away",
+    "text": "Spurs to win"
+   }
+  ]
+ },
+ {
+  "id": "nick-2",
+  "friend": "Nick",
+  "date": "2026-12-25",
+  "book": "DraftKings +345",
+  "stake": 20,
+  "payout": 89,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "James Cook anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Khalil Shakir",
+    "side": "over",
+    "line": 54.5,
+    "stat": "receiving.receivingYards",
+    "text": "Khalil Shakir 55+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Pat Bryant",
+    "side": "over",
+    "line": 49.5,
+    "stat": "receiving.receivingYards",
+    "text": "Pat Bryant 50+ receiving yards"
+   }
+  ]
+ },
+ {
+  "id": "zach-1",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +3545 boosted",
+  "stake": 15,
+  "payout": 487.64,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "James Cook anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Jonah Coleman",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Jonah Coleman anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Christian Watson",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Christian Watson anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "D'Andre Swift",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "D'Andre Swift anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Jaxon Smith-Njigba",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Jaxon Smith-Njigba anytime TD"
+   }
+  ]
+ },
+ {
+  "id": "zach-2",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +863 boosted",
+  "stake": 20,
+  "payout": 163.8,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "prop",
+    "player": "Stephon Castle",
+    "side": "over",
+    "line": 28.5,
+    "stat": "points+rebounds+assists",
+    "text": "Stephon Castle 29+ points + rebounds + assists"
+   },
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "prop",
+    "player": "Victor Wembanyama",
+    "side": "over",
+    "line": 12.5,
+    "stat": "rebounds",
+    "text": "Victor Wembanyama 13+ rebounds"
+   },
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "prop",
+    "player": "Mikal Bridges",
+    "side": "over",
+    "line": 19.5,
+    "stat": "points+rebounds+assists",
+    "text": "Mikal Bridges 20+ points + rebounds + assists"
+   },
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "prop",
+    "player": "Jalen Brunson",
+    "side": "over",
+    "line": 24.5,
+    "stat": "points+rebounds+assists",
+    "text": "Jalen Brunson 25+ points + rebounds + assists"
+   }
+  ]
+ },
+ {
+  "id": "zach-3",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +925",
+  "stake": 10,
+  "payout": 92.55,
+  "bonus": true,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909098",
+    "game": "MIA @ BOS",
+    "type": "ml",
+    "pick": "home",
+    "text": "Celtics to win"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Jaxon Smith-Njigba|Blake Corum",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Jaxon Smith-Njigba or Blake Corum anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "ml",
+    "pick": "home",
+    "text": "Seahawks to win"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "ml",
+    "pick": "home",
+    "text": "Bears to win"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Josh Jacobs|D'Andre Swift",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Josh Jacobs or D'Andre Swift anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook|Jonah Coleman",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "James Cook or Jonah Coleman anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "ml",
+    "pick": "away",
+    "text": "Bills to win"
+   }
+  ]
+ },
+ {
+  "id": "zach-4",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +700",
+  "stake": 25,
+  "payout": 175,
+  "bonus": true,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "D.J. Moore",
+    "side": "over",
+    "line": 59.5,
+    "stat": "receiving.receivingYards",
+    "text": "D.J. Moore 60+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook",
+    "side": "over",
+    "line": 79.5,
+    "stat": "rushing.rushingYards",
+    "text": "James Cook 80+ rushing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Josh Allen",
+    "side": "over",
+    "line": 229.5,
+    "stat": "passing.passingYards",
+    "text": "Josh Allen 230+ passing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "RJ Harvey",
+    "side": "over",
+    "line": 3.5,
+    "stat": "receiving.receptions",
+    "text": "RJ Harvey 4+ receptions"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Pat Bryant",
+    "side": "over",
+    "line": 3.5,
+    "stat": "receiving.receptions",
+    "text": "Pat Bryant 4+ receptions"
+   }
+  ]
+ },
+ {
+  "id": "zach-5",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +690 boosted",
+  "stake": 22.83,
+  "payout": 165.6,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Matthew Golden",
+    "side": "over",
+    "line": 69.5,
+    "stat": "receiving.receivingYards",
+    "text": "Matthew Golden 70+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Caleb Williams",
+    "side": "over",
+    "line": 209.5,
+    "stat": "passing.passingYards",
+    "text": "Caleb Williams 210+ passing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "D'Andre Swift",
+    "side": "over",
+    "line": 39.5,
+    "stat": "rushing.rushingYards",
+    "text": "D'Andre Swift 40+ rushing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Jordan Love",
+    "side": "over",
+    "line": 239.5,
+    "stat": "passing.passingYards",
+    "text": "Jordan Love 240+ passing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Rome Odunze",
+    "side": "over",
+    "line": 3.5,
+    "stat": "receiving.receptions",
+    "text": "Rome Odunze 4+ receptions"
+   }
+  ]
+ },
+ {
+  "id": "jack-1",
+  "friend": "Jack",
+  "date": "2026-12-25",
+  "book": "DraftKings +181 boosted",
+  "stake": 10,
+  "payout": 28.1,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "ml",
+    "pick": "away",
+    "text": "Spurs to win"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "ml",
+    "pick": "home",
+    "text": "Bears to win"
+   }
+  ]
+ },
+ {
+  "id": "zach-6",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +700",
+  "stake": 25,
+  "payout": 175,
+  "bonus": true,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Blake Corum",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Blake Corum anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Blake Corum",
+    "side": "over",
+    "line": 79.5,
+    "stat": "rushing.rushingYards+receiving.receivingYards",
+    "text": "Blake Corum 80+ rushing + receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Sam Darnold",
+    "side": "over",
+    "line": 5.5,
+    "stat": "rushing.rushingYards",
+    "text": "Sam Darnold 6+ rushing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Jaxon Smith-Njigba",
+    "side": "over",
+    "line": 89.5,
+    "stat": "receiving.receivingYards",
+    "text": "Jaxon Smith-Njigba 90+ receiving yards"
+   }
+  ]
+ }
+]

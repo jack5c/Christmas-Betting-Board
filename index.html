@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8f1226">
+<title>CT Christmas Betting Board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#081711;--card:#11261d;--card2:#183328;--line:#24453700;--rule:#23413480;--ink:#f3f8f5;--soft:#9db5a9;--good:#3fe08d;--bad:#ff7180;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:#ffffff1a;border:0;border-radius:50%;cursor:pointer;width:44px;height:44px;font-size:22px;line-height:1}
+button:disabled{opacity:.3;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding:18px 32px;background:linear-gradient(100deg,#7d0f22,#b81c35 55%,#8f1226)}
+h1{font-size:clamp(23px,2.7vw,32px);font-weight:900;letter-spacing:-.025em;line-height:1.05;margin:0}
+.day{display:flex;align-items:center;gap:12px;font-size:15px}
+#stat{margin-left:auto;font-size:14px;color:#ffe3e6}
+#lights{display:flex;overflow:hidden;background:#04100b;height:30px}
+#lights span{flex:1 0 34px;height:9px;border-bottom:1.5px solid #2b4a3b;border-radius:0 0 50% 50%;position:relative}
+#lights i{position:absolute;left:50%;top:9px;width:8px;height:12px;margin-left:-4px;border-radius:45% 45% 50% 50%/35% 35% 65% 65%;background:var(--c);box-shadow:0 0 10px 1px var(--c)}
+#lights .out i{background:#2a3b33;box-shadow:none}
+#lights .won i{animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{to{box-shadow:0 0 16px 6px var(--c);filter:brightness(1.3)}}
+#note{background:var(--gold);color:#241a00;padding:10px 32px}#note:empty{display:none}
+#games{display:flex;gap:12px;overflow-x:auto;padding:20px 32px 4px;scrollbar-width:none}
+.game{flex:1 0 205px;max-width:300px;background:var(--card);border-radius:14px;padding:14px 16px}
+.game div{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;padding:3px 0}
+.game div b{margin-left:auto;font-size:21px;font-weight:800}
+.game .lost{opacity:.5}.game small{display:block;margin-bottom:6px;font-size:13px;color:var(--soft)}
+.tm{flex:none;width:38px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:11.5px;font-weight:800;box-shadow:inset 0 0 0 1px #ffffff2e}
+.live{color:#fff;font-weight:700;white-space:nowrap}
+.live::before,.dot::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#ff3b52;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ff3b5299}70%,100%{box-shadow:0 0 0 7px #ff3b5200}}
+#people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:32px 24px;padding:28px 32px 48px;align-items:start;max-width:1640px}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:800;background:linear-gradient(140deg,#d5284a,#8f1226)}
+h2{font-size:23px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.1;overflow-wrap:anywhere}
+.who small{font-size:13px;color:var(--soft)}
+.net{margin-left:auto;font-size:27px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:var(--soft)}
+.net.up{color:var(--good)}.net.down{color:var(--bad)}
+.slip{background:var(--card);border-radius:16px;margin-bottom:16px;overflow:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:13px 16px;background:var(--card2)}
+.tag{padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap;background:#ffffff1c}
+.good .tag{background:#3fe08d2b;color:var(--good)}.bad .tag{background:#ff71802b;color:var(--bad)}
+.won .tag{background:linear-gradient(90deg,#17b978,#62ec9b);color:#03200f}.lost .tag{background:#d7283f;color:#fff}
+.top small{font-size:13px;color:var(--soft)}
+.odds{margin-left:auto;font-weight:800;font-size:16px;text-align:right;white-space:nowrap}
+.boost{color:var(--gold)}
+.leg{display:grid;grid-template-columns:22px 1fr;gap:0 12px;padding:13px 16px;border-bottom:1px solid var(--rule)}
+.ic{width:20px;height:20px;margin-top:1px;border-radius:50%;border:2px solid #56786a;display:grid;place-items:center}
+.ic svg{width:12px;height:12px;fill:none;stroke:#04200f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ic.on{border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--card);background:var(--gold)}
+.ic.won{border:0;background:#3fe08d}.ic.lost{border:0;background:#ff5a6c}.ic.lost svg{stroke:#fff}
+.pick{display:flex;justify-content:space-between;gap:12px;font-weight:600;line-height:1.35}
+.pick b{flex:none;font-size:18px;font-weight:800;white-space:nowrap;line-height:1.15}.pick b i{font-style:normal;font-size:13px;font-weight:600;color:var(--soft)}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:13px;color:var(--soft);margin-top:3px}
+.sub strong{font-weight:600}.sub .good{color:var(--good)}.sub .bad{color:var(--bad)}
+.bar{height:10px;border-radius:99px;background:#050f0b;margin:9px 0 6px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff12}
+.bar i{display:block;height:100%;min-width:10px;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#ffe08a);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar i.zero{min-width:0}
+.bar .good{background:linear-gradient(90deg,#0bb5a5,#3fe08d 60%,#c4f76a)}
+.bar .bad{background:linear-gradient(90deg,#d81e5b,#ff5a5f 55%,#ffb057)}
+.foot{display:flex;justify-content:space-between;padding:12px 16px 14px;font-size:13px;color:var(--soft)}
+.foot b{display:block;font-size:17px;font-weight:800;color:var(--ink)}.foot span+span{text-align:right}
+.empty{max-width:34em;font-size:17px;color:var(--soft)}
+@media(max-width:600px){header{padding:16px}#stat{margin:0}#games{padding:16px 16px 0}#people{padding:24px 16px 40px}#note{padding:10px 16px}.game{flex-basis:180px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>CT Christmas Betting Board</h1>
+<div class="day"><button id="prev" aria-label="Previous day">‹</button><strong id="date"></strong><button id="next" aria-label="Next day">›</button></div>
+<span id="stat" role="status">Loading scores</span></header>
+<div id="lights" aria-hidden="true"></div>
+<div id="note"></div><section id="games" aria-label="Games"></section><main id="people"></main>
+<script>
+{
+/* BET FORMAT (one array of bets)
+ {id, friend, date:"YYYY-MM-DD", book, stake, payout (total return shown on the receipt), odds, legs:[...]}
+ leg: {league:"nfl|nba|nhl|mlb|ncaaf|ncaab", event:"ESPN event id", game:"GB @ CHI", type, ...}
+  type "ml"     pick:"home"|"away"
+  type "spread" pick:"home"|"away", line:-3.5
+  type "total"  side:"over"|"under", line:44.5      type "team" same plus pick
+  type "prop"   player, side, line, stat:"points+rebounds" or "receiving.receptions", label:"points"
+  type "manual" text:"..."   (first-half lines etc: settled by hand)
+ any leg: result:"won|lost|push" settles it by hand; text overrides the wording. "25+ points" is over 24.5. */
+const BETS=[
+ {
+  "id": "nick-1",
+  "friend": "Nick",
+  "date": "2026-12-25",
+  "book": "DraftKings +630",
+  "stake": 20,
+  "payout": 146.03,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Kyle Monangai",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Kyle Monangai anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Christian Watson",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Christian Watson anytime TD"
+   },
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "ml",
+    "pick": "away",
+    "text": "Spurs to win"
+   }
+  ]
+ },
+ {
+  "id": "nick-2",
+  "friend": "Nick",
+  "date": "2026-12-25",
+  "book": "DraftKings +345",
+  "stake": 20,
+  "payout": 89,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "James Cook anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Khalil Shakir",
+    "side": "over",
+    "line": 54.5,
+    "stat": "receiving.receivingYards",
+    "text": "Khalil Shakir 55+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Pat Bryant",
+    "side": "over",
+    "line": 49.5,
+    "stat": "receiving.receivingYards",
+    "text": "Pat Bryant 50+ receiving yards"
+   }
+  ]
+ },
+ {
+  "id": "zach-1",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +3545 boosted",
+  "stake": 15,
+  "payout": 487.64,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "James Cook anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Jonah Coleman",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Jonah Coleman anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Christian Watson",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Christian Watson anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "D'Andre Swift",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "D'Andre Swift anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Jaxon Smith-Njigba",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Jaxon Smith-Njigba anytime TD"
+   }
+  ]
+ },
+ {
+  "id": "zach-2",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +863 boosted",
+  "stake": 20,
+  "payout": 163.8,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "prop",
+    "player": "Stephon Castle",
+    "side": "over",
+    "line": 28.5,
+    "stat": "points+rebounds+assists",
+    "text": "Stephon Castle 29+ points + rebounds + assists"
+   },
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "prop",
+    "player": "Victor Wembanyama",
+    "side": "over",
+    "line": 12.5,
+    "stat": "rebounds",
+    "text": "Victor Wembanyama 13+ rebounds"
+   },
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "prop",
+    "player": "Mikal Bridges",
+    "side": "over",
+    "line": 19.5,
+    "stat": "points+rebounds+assists",
+    "text": "Mikal Bridges 20+ points + rebounds + assists"
+   },
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "prop",
+    "player": "Jalen Brunson",
+    "side": "over",
+    "line": 24.5,
+    "stat": "points+rebounds+assists",
+    "text": "Jalen Brunson 25+ points + rebounds + assists"
+   }
+  ]
+ },
+ {
+  "id": "zach-3",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +925",
+  "stake": 10,
+  "payout": 92.55,
+  "bonus": true,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909098",
+    "game": "MIA @ BOS",
+    "type": "ml",
+    "pick": "home",
+    "text": "Celtics to win"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Jaxon Smith-Njigba|Blake Corum",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Jaxon Smith-Njigba or Blake Corum anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "ml",
+    "pick": "home",
+    "text": "Seahawks to win"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "ml",
+    "pick": "home",
+    "text": "Bears to win"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Josh Jacobs|D'Andre Swift",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Josh Jacobs or D'Andre Swift anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook|Jonah Coleman",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "James Cook or Jonah Coleman anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "ml",
+    "pick": "away",
+    "text": "Bills to win"
+   }
+  ]
+ },
+ {
+  "id": "zach-4",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +700",
+  "stake": 25,
+  "payout": 175,
+  "bonus": true,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "D.J. Moore",
+    "side": "over",
+    "line": 59.5,
+    "stat": "receiving.receivingYards",
+    "text": "D.J. Moore 60+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook",
+    "side": "over",
+    "line": 79.5,
+    "stat": "rushing.rushingYards",
+    "text": "James Cook 80+ rushing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Josh Allen",
+    "side": "over",
+    "line": 229.5,
+    "stat": "passing.passingYards",
+    "text": "Josh Allen 230+ passing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "RJ Harvey",
+    "side": "over",
+    "line": 3.5,
+    "stat": "receiving.receptions",
+    "text": "RJ Harvey 4+ receptions"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Pat Bryant",
+    "side": "over",
+    "line": 3.5,
+    "stat": "receiving.receptions",
+    "text": "Pat Bryant 4+ receptions"
+   }
+  ]
+ },
+ {
+  "id": "zach-5",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +690 boosted",
+  "stake": 22.83,
+  "payout": 165.6,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Matthew Golden",
+    "side": "over",
+    "line": 69.5,
+    "stat": "receiving.receivingYards",
+    "text": "Matthew Golden 70+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Caleb Williams",
+    "side": "over",
+    "line": 209.5,
+    "stat": "passing.passingYards",
+    "text": "Caleb Williams 210+ passing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "D'Andre Swift",
+    "side": "over",
+    "line": 39.5,
+    "stat": "rushing.rushingYards",
+    "text": "D'Andre Swift 40+ rushing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Jordan Love",
+    "side": "over",
+    "line": 239.5,
+    "stat": "passing.passingYards",
+    "text": "Jordan Love 240+ passing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Rome Odunze",
+    "side": "over",
+    "line": 3.5,
+    "stat": "receiving.receptions",
+    "text": "Rome Odunze 4+ receptions"
+   }
+  ]
+ },
+ {
+  "id": "jack-1",
+  "friend": "Jack",
+  "date": "2026-12-25",
+  "book": "DraftKings +181 boosted",
+  "stake": 10,
+  "payout": 28.1,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "ml",
+    "pick": "away",
+    "text": "Spurs to win"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "ml",
+    "pick": "home",
+    "text": "Bears to win"
+   }
+  ]
+ },
+ {
+  "id": "zach-6",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "DraftKings +700",
+  "stake": 25,
+  "payout": 175,
+  "bonus": true,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Blake Corum",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "Blake Corum anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Blake Corum",
+    "side": "over",
+    "line": 79.5,
+    "stat": "rushing.rushingYards+receiving.receivingYards",
+    "text": "Blake Corum 80+ rushing + receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Sam Darnold",
+    "side": "over",
+    "line": 5.5,
+    "stat": "rushing.rushingYards",
+    "text": "Sam Darnold 6+ rushing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "player": "Jaxon Smith-Njigba",
+    "side": "over",
+    "line": 89.5,
+    "stat": "receiving.receivingYards",
+    "text": "Jaxon Smith-Njigba 90+ receiving yards"
+   }
+  ]
+ }
+];
+const API="https://site.api.espn.com/apis/site/v2/sports/";
+const L={nfl:["football/nfl",4,900],ncaaf:["football/college-football",4,900,"&groups=80&limit=300"],nba:["basketball/nba",4,720],
+ ncaab:["basketball/mens-college-basketball",2,1200,"&groups=50&limit=400"],nhl:["hockey/nhl",3,1200],mlb:["baseball/mlb",9,0]};
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});
+const sign=n=>n>0?"+"+n:""+n,cap=s=>s[0].toUpperCase()+s.slice(1),norm=s=>String(s).normalize("NFD").replace(/[^a-z ]/gi,"").toLowerCase().replace(/ (jr|sr|ii|iii|iv)$/,"").trim();
+const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,"0")).join("-");
+let bets=BETS,events={},boxes={},day=iso(new Date()),timer,busy=false,failed=0,last=null;
+const days=()=>[...new Set([...bets.map(b=>b.date),iso(new Date())])].sort();
+
+function parse(j){ // scoreboard -> events
+ for(const e of j.events||[]){const c=e.competitions?.[0];if(!c)continue;const t=s=>c.competitors.find(x=>x.homeAway===s);
+  const s=c.status?.type?c.status:e.status,h=t("home"),a=t("away");if(!h||!a)continue;
+  events[e.id]={id:e.id,start:e.date,state:s.type.state,done:!!s.type.completed,name:s.type.name,detail:s.type.shortDetail,period:s.period,clock:s.clock,
+   home:{color:h.team.color,abbr:h.team.abbreviation,name:h.team.shortDisplayName||h.team.displayName,score:+h.score||0},away:{color:a.team.color,abbr:a.team.abbreviation,name:a.team.shortDisplayName||a.team.displayName,score:+a.score||0}}}}
+function parseBox(j){ // summary -> {player:{dnp, "group.key":n, key:n}}
+ const out={};for(const t of j.boxscore?.players||[])for(const g of t.statistics||[])for(const a of g.athletes||[]){
+  const p=out[norm(a.athlete?.displayName)]??={dnp:true};if(!a.didNotPlay&&a.stats?.length)p.dnp=false;
+  (g.keys||[]).forEach((k,i)=>{const v=a.stats?.[i];if(v==null)return;const m=k.match(/[-\/]/),ks=m?k.split(m[0]):[k],vs=m?String(v).split(m[0]):[v];
+   ks.forEach((x,n)=>{const f=parseFloat(vs[n]);if(isNaN(f))return;if(g.name)p[g.name+"."+x]=f;p[x]??=f})})}
+ return out}
+const TD="rushing.rushingTouchdowns+receiving.receivingTouchdowns+kickReturns.kickReturnTouchdowns+puntReturns.puntReturnTouchdowns+defensive.defensiveTouchdowns",ex=s=>s==="TD"?TD:s;
+const statOf=(p,s)=>ex(s).split("+").reduce((n,k)=>n+(p[k.trim()]??0),0);
+const known=(box,s)=>ex(s).split("+").some(k=>Object.values(box).some(p=>k.trim() in p));
+function frac(lg,e){const[,n,len]=L[lg];if(e.done||e.period>n)return 1;if(!len)return Math.max(0,(e.period-1)/n);return Math.min(1,Math.max(0,((e.period-1)*len+len-(e.clock||0))/(n*len)))}
+
+/* grade -> {s:"won|lost|push|good|bad|even|pre|check", say, val, line} */
+function grade(l){
+ if(l.result)return{s:l.result,say:"Final"};
+ if(l.type==="manual")return{s:"check",say:"Not tracked automatically"};
+ const e=events[l.event];if(!e)return{s:"pre",say:last?"Game not found":"Waiting for scores"};
+ if(/POSTPONED|CANCELED|SUSPENDED|FORFEIT|ABANDONED/.test(e.name))return{s:"check",say:e.detail};
+ if(e.state==="pre")return{s:"pre",say:new Date(e.start).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})};
+ const fin=e.done;
+ if(l.type==="ml"||l.type==="spread"){
+  const o=l.pick==="home"?"away":"home",d=e[l.pick].score-e[o].score,m=d+(l.type==="spread"?+l.line:0);
+  const by=d?(d>0?"Up ":"Down ")+Math.abs(d):"Tied";
+  if(fin)return{s:m>0?"won":m<0?"lost":"push",say:d?(d>0?"Won by ":"Lost by ")+Math.abs(d):"Tied"};
+  return{s:m>0?"good":m<0?"bad":"even",say:l.type==="ml"?by:by+(m?`, ${m>0?"covering":"short"} by ${Math.abs(m)}`:", a push right now")}}
+ let v;
+ if(l.type==="prop"){const b=boxes[l.event];if(!b&&fin)return{s:"even",say:"Waiting for final stats"};
+  const ps=l.player.split("|").map(n=>b?.[norm(n)]),p=ps.find(Boolean);
+  if(p?.dnp&&fin)return{s:"push",say:"Didn't play, usually refunded"};
+  if(!p&&fin)return{s:"check",say:"Not in the box score"};
+  if(fin&&!known(b,l.stat))return{s:"check",say:"Stat not in the feed"};
+  v=ps.reduce((n,x)=>n+(x?statOf(x,l.stat):0),0);if(fin&&v<l.line&&!ps.every(Boolean))return{s:"check",say:"One player isn't in the box score"}}
+ else v=l.type==="team"?e[l.pick].score:e.home.score+e.away.score;
+ const over=l.side==="over",r={val:v,line:+l.line};
+ if(v>l.line)return{...(l.stat==="TD"?{}:r),s:over?"won":"lost",say:l.stat==="TD"?"Scored":over?"Cleared":"Went over"};
+ if(l.stat==="TD")return{s:fin?"lost":"even",say:fin?"Didn't score":"No TD yet"};
+ if(fin)return{...r,s:v===+l.line?"push":over?"lost":"won",say:v===+l.line?"Landed on the number":over?`Needed ${Math.floor(+l.line)+1-v} more`:"Stayed under"};
+ const f=frac(l.league,e),proj=f>=.25?v/f:null,room=Math.floor(+l.line)+1-v;
+ const ok=proj==null?null:over?proj>l.line:proj<l.line;
+ return{...r,s:ok==null?"even":ok?"good":"bad",say:(over?`${room} to go`:`${room} more loses`)+(proj==null?"":`, pace ${Math.round(proj)}`)}}
+
+const TONE={won:"good",good:"good",lost:"bad",bad:"bad"},NAME={won:"Won",lost:"Lost",push:"Push",good:"Ahead",bad:"Behind",even:"In play",pre:"Upcoming",check:"Check"};
+function betState(gs){const h=s=>gs.some(g=>g.s===s);
+ if(h("lost"))return"lost";if(gs.every(g=>g.s==="push"))return"push";if(gs.every(g=>g.s==="won"||g.s==="push"))return"won";
+ if(h("bad"))return"bad";if(h("check"))return"check";if(h("good"))return"good";if(h("even"))return"even";return h("won")?"good":"pre"}
+function wording(l){if(l.text)return l.text;const e=events[l.event],t=l.pick&&(e?e[l.pick].name:l.pick==="home"?"Home team":"Away team");
+ if(l.type==="ml")return t+" to win";if(l.type==="spread")return t+" "+sign(+l.line);
+ return(l.type==="prop"?l.player+" ":l.type==="team"?t+" ":"")+(l.type==="prop"?l.side:cap(l.side))+" "+l.line+" "+(l.label||(l.type==="prop"?l.stat:"total points"))}
+
+const badge=t=>{const c=/^[0-9a-f]{6}$/i.test(t.color||"")?t.color:"41584d",[x,y,z]=[0,2,4].map(i=>parseInt(c.slice(i,i+2),16));return`<span class="tm" style="background:#${c};color:${x*.3+y*.59+z*.11>150?"#111":"#fff"}">${esc(t.abbr)}</span>`};
+const at=d=>new Date(d).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const ICON={won:'<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>',lost:'<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>'};
+function render(){
+ const ds=days(),i=ds.indexOf(day);
+ $("prev").disabled=i<=0;$("next").disabled=i>=ds.length-1;
+ $("date").textContent=new Date(day+"T12:00").toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"});
+ const mine=bets.filter(b=>b.date===day),ids=[...new Set(mine.flatMap(b=>b.legs.map(l=>l.event)))].filter(x=>events[x]);
+ const rank=e=>e.state==="in"?0:e.state==="pre"?1:2;
+ $("games").innerHTML=ids.map(x=>events[x]).sort((a,b)=>rank(a)-rank(b)||a.start.localeCompare(b.start)).map(e=>{
+  const row=(t,o)=>`<div class="${e.done&&t.score<o.score?"lost":""}">${badge(t)}<span>${esc(t.name)}</span>${e.state==="pre"?"":`<b>${t.score}</b>`}</div>`;
+  return`<article class="game"><small>${e.state==="in"?`<span class="live">${esc(e.detail)}</span>`:esc(e.state==="pre"?at(e.start):e.detail)}</small>${row(e.away,e.home)}${row(e.home,e.away)}</article>`}).join("");
+ $("people").innerHTML=[...new Set(mine.map(b=>b.friend))].map(f=>{
+  let net=0,alive=0;const slips=mine.filter(b=>b.friend===f).map(b=>{
+   const gs=b.legs.map((l,n)=>grade(l)),s=betState(gs),pushed=!b.adjusted&&gs.some(g=>g.s==="push");
+   if(s==="won"&&!pushed)net+=b.payout-(b.bonus?0:b.stake);else if(s==="lost")net-=b.bonus?0:b.stake;else if(s!=="push"&&s!=="won")alive++;
+   const hit=gs.filter(g=>g.s==="won").length;
+   const on=b.legs.map(l=>events[l.event]?.state==="in"),[,book,odds,boost]=b.book.match(/^(.*?)\s*([+-]\d+)?\s*(boosted)?$/);
+   return`<article class="slip"><div class="top ${s==="won"||s==="lost"?s:TONE[s]||""}"><span class="tag ${s!=="won"&&s!=="lost"&&on.some(Boolean)?"dot":""}">${NAME[s]}</span><small>${b.legs.length>1?`${hit} of ${b.legs.length} hit`:esc(book)}</small><span class="odds ${boost?"boost":""}">${esc(odds||"")}${boost?" boost":""}</span></div>`+
+   b.legs.map((l,n)=>{const g=gs[n],t=TONE[g.s]||"",end=g.s==="won"||g.s==="lost",goal=g.val!=null?(l.side==="over"?Math.floor(g.line)+1:g.line):0,w=goal?Math.min(100,Math.max(0,g.val/goal*100)):0;
+    return`<div class="leg"><span class="ic ${end?g.s:on[n]?"on":""}">${ICON[g.s]||""}</span><div><div class="pick"><span>${esc(wording(l))}</span>${g.val!=null?`<b>${g.val}<i> / ${goal}</i></b>`:""}</div>`+
+    (g.val!=null?`<div class="bar"><i class="${t} ${w?"":"zero"}" style="width:${w}%"></i></div>`:"")+
+    `<div class="sub"><span>${on[n]?`<span class="live">${esc(events[l.event].detail)}</span> `:""}${esc(l.game||"")}</span><strong class="${t}">${esc(g.say)}</strong></div></div></div>`}).join("")+
+   `<div class="foot"><span>${b.bonus?"Bonus bet":"Bet"}<b>${money(b.stake)}</b></span><span>${s==="push"?"Stake back":s==="won"?"Paid":"To pay"}<b>${s==="push"?money(b.stake):pushed?"Reduced":money(b.payout)}</b></span></div></article>`}).join("");
+  return`<section><div class="who"><span class="av" aria-hidden="true">${esc(f[0])}</span><div><h2>${esc(f)}</h2><small>${alive?`${alive} open`:"All settled"}</small></div><span class="net ${net>0?"up":net<0?"down":""}">${net>0?"+":net<0?"−":""}${money(Math.abs(net))}</span></div>${slips}</section>`}).join("")
+  ||`<p class="empty">No bets on the board for this day yet.</p>`;
+ const legs=mine.flatMap(b=>b.legs.map(l=>grade(l).s)),C=["#ff4b4b","#ffd24a","#4be08a","#58b7ff","#ff8a3d"],k=Math.max(legs.length,1),reps=Math.ceil(40/k);
+ $("lights").innerHTML=Array.from({length:k*reps},(_,n)=>{const g=legs[n%k];return`<span class="${g==="lost"?"out":g==="won"?"won":""}" style="--c:${C[n%5]}"><i></i></span>`}).join("");
+ if(failed&&!last)$("note").textContent="Scores can't load right now. Check your connection. If this is a preview, open the page in Chrome or Safari instead.";
+ else if(failed)$("note").textContent="The last score update failed, so these numbers may be behind. Trying again shortly.";
+ else $("note").textContent=mine.some(b=>b.sample)?"These are sample bets on real games.":"";
+ $("stat").textContent=last?"Updated "+last.toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"}):failed?"No scores yet":"Loading scores"}
+
+async function get(u){let t;const late=new Promise((_,no)=>{t=setTimeout(()=>no(Error("Timed out")),15000)});
+ try{return await Promise.race([fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}),late])}finally{clearTimeout(t)}}
+// on the shared site, new bets come from bets.json, so open pages pick them up by themselves
+async function pull(){if(!location.protocol.startsWith("http"))return;try{const a=await get("bets.json?t="+Date.now());if(Array.isArray(a))bets=a}catch(e){console.warn("Bets not refreshed",e)}}
+async function tick(){
+ if(busy)return;busy=true;clearTimeout(timer);await pull();const want=day,legs=bets.filter(b=>b.date===want).flatMap(b=>b.legs).filter(l=>L[l.league]&&l.event);
+ try{if(legs.length){
+  await Promise.all([...new Set(legs.map(l=>l.league))].map(async g=>parse(await get(`${API}${L[g][0]}/scoreboard?dates=${want.replaceAll("-","")}${L[g][3]||""}`))));
+  const need=new Map(legs.filter(l=>l.type==="prop"&&events[l.event]&&events[l.event].state!=="pre"&&!boxes[l.event]?.__final).map(l=>[l.event,l.league]));
+  await Promise.all([...need].map(async([id,g])=>{const done=events[id].done&&Date.now()-new Date(events[id].start)>6*36e5,b=parseBox(await get(`${API}${L[g][0]}/summary?event=${encodeURIComponent(id)}`));
+   if(done)Object.defineProperty(b,"__final",{value:true});boxes[id]=b}));
+  last=new Date()}failed=0}catch(e){failed++;console.warn("Score update failed",e)}
+ busy=false;render();
+ if(want!==day)return tick();
+ const live=legs.some(l=>events[l.event]?.state==="in");if(!document.hidden)timer=setTimeout(tick,failed?30000:live?20000:60000)}
+document.addEventListener("visibilitychange",()=>{clearTimeout(timer);if(!document.hidden)tick()});
+const go=n=>{const d=days(),x=d[d.indexOf(day)+n];if(x){day=x;render();tick()}};
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+if(!bets.some(b=>b.date===day)&&bets.length&&!bets.some(b=>b.date>day))day=days().filter(d=>bets.some(b=>b.date===d)).pop();
+render();tick();
+}
+</script></body></html>
