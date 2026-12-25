@@ -586,5 +586,56 @@
     "text": "Blake Corum anytime TD"
    }
   ]
+ },
+ {
+  "id": "daniel-1",
+  "friend": "Daniel",
+  "date": "2026-12-25",
+  "book": "DraftKings +486 boosted",
+  "stake": 10,
+  "payout": 58.6,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "ml",
+    "pick": "home",
+    "text": "Bears to win"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "Caleb Williams",
+    "side": "over",
+    "line": 199.5,
+    "stat": "passing.passingYards",
+    "text": "Caleb Williams 200+ passing yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "D'Andre Swift",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "D'Andre Swift anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873141",
+    "game": "GB @ CHI",
+    "type": "prop",
+    "player": "D'Andre Swift",
+    "side": "over",
+    "line": 59.5,
+    "stat": "rushing.rushingYards+receiving.receivingYards",
+    "text": "D'Andre Swift 60+ rushing + receiving yards"
+   }
+  ]
  }
 ]
