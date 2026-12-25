@@ -963,5 +963,45 @@
     "text": "Bills to win"
    }
   ]
+ },
+ {
+  "id": "zach-9",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "Fliff +900",
+  "stake": 6.05,
+  "payout": 60.5,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "ml",
+    "pick": "home",
+    "text": "Seahawks to win"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "side": "over",
+    "player": "Jaxon Smith-Njigba",
+    "line": 0.5,
+    "stat": "FIRSTTD",
+    "text": "Jaxon Smith-Njigba first TD of the game"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "side": "over",
+    "player": "Blake Corum",
+    "line": 74.5,
+    "stat": "rushing.rushingYards+receiving.receivingYards",
+    "text": "Blake Corum 75+ rushing + receiving yards"
+   }
+  ]
  }
 ]

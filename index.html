@@ -1001,6 +1001,115 @@ const BETS=[
     "text": "76ers to win"
    }
   ]
+ },
+ {
+  "id": "riley-3",
+  "friend": "Riley",
+  "date": "2026-12-25",
+  "book": "Fliff +100",
+  "stake": 247.68,
+  "payout": 495.36,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook",
+    "side": "over",
+    "line": 99.5,
+    "stat": "rushing.rushingYards+receiving.receivingYards",
+    "text": "James Cook 100+ rushing + receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "ml",
+    "pick": "away",
+    "text": "Bills to win"
+   }
+  ]
+ },
+ {
+  "id": "jack-4",
+  "friend": "Jack",
+  "date": "2026-12-25",
+  "book": "DraftKings +481 boosted",
+  "stake": 5,
+  "payout": 29.05,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "James Cook",
+    "side": "over",
+    "line": 0.5,
+    "stat": "TD",
+    "text": "James Cook anytime TD"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "prop",
+    "player": "Khalil Shakir",
+    "side": "over",
+    "line": 59.5,
+    "stat": "receiving.receivingYards",
+    "text": "Khalil Shakir 60+ receiving yards"
+   },
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "ml",
+    "pick": "away",
+    "text": "Bills to win"
+   }
+  ]
+ },
+ {
+  "id": "zach-9",
+  "friend": "Zach",
+  "date": "2026-12-25",
+  "book": "Fliff +900",
+  "stake": 6.05,
+  "payout": 60.5,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "ml",
+    "pick": "home",
+    "text": "Seahawks to win"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "side": "over",
+    "player": "Jaxon Smith-Njigba",
+    "line": 0.5,
+    "stat": "FIRSTTD",
+    "text": "Jaxon Smith-Njigba first TD of the game"
+   },
+   {
+    "league": "nfl",
+    "event": "401873143",
+    "game": "LAR @ SEA",
+    "type": "prop",
+    "side": "over",
+    "player": "Blake Corum",
+    "line": 74.5,
+    "stat": "rushing.rushingYards+receiving.receivingYards",
+    "text": "Blake Corum 75+ rushing + receiving yards"
+   }
+  ]
  }
 ];
 const API="https://site.api.espn.com/apis/site/v2/sports/";
@@ -1010,7 +1119,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=
 const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});
 const sign=n=>n>0?"+"+n:""+n,cap=s=>s[0].toUpperCase()+s.slice(1),norm=s=>String(s).normalize("NFD").replace(/[^a-z ]/gi,"").toLowerCase().replace(/ (jr|sr|ii|iii|iv)$/,"").trim();
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,"0")).join("-");
-const VERSION=8,opened=new Set((()=>{try{return JSON.parse(localStorage.getItem("betboard.open"))||[]}catch{return[]}})());
+const VERSION=9,opened=new Set((()=>{try{return JSON.parse(localStorage.getItem("betboard.open"))||[]}catch{return[]}})());
 let bets=BETS,events={},boxes={},day=iso(new Date()),timer,busy=false,failed=0,last=null;
 const days=()=>[...new Set([...bets.map(b=>b.date),iso(new Date())])].sort();
 
@@ -1024,6 +1133,9 @@ function parseBox(j){ // summary -> {player:{dnp, "group.key":n, key:n}}
   const p=out[norm(a.athlete?.displayName)]??={dnp:true};if(!a.didNotPlay&&a.stats?.length)p.dnp=false;
   (g.keys||[]).forEach((k,i)=>{const v=a.stats?.[i];if(v==null)return;const m=k.match(/[-\/]/),ks=m?k.split(m[0]):[k],vs=m?String(v).split(m[0]):[v];
    ks.forEach((x,n)=>{const f=parseFloat(vs[n]);if(isNaN(f))return;if(g.name)p[g.name+"."+x]=f;p[x]??=f})})}
+ // first touchdown: the scoring list runs in order, and each entry starts with the scorer's name
+ if(Array.isArray(j.scoringPlays)){const f=j.scoringPlays.find(p=>/touchdown/i.test((p.scoringType?.name||"")+" "+(p.type?.text||""))||p.type?.abbreviation==="TD");
+  Object.defineProperty(out,"__firstTD",{value:f?norm(f.text||""):""})}
  return out}
 const TD="rushing.rushingTouchdowns+receiving.receivingTouchdowns+kickReturns.kickReturnTouchdowns+puntReturns.puntReturnTouchdowns+defensive.defensiveTouchdowns",ex=s=>s==="TD"?TD:s;
 const statOf=(p,s)=>ex(s).split("+").reduce((n,k)=>n+(p[k.trim()]??0),0);
@@ -1046,6 +1158,11 @@ function grade(l){
  let v;
  if(l.type==="prop"){const b=boxes[l.event];if(!b&&fin)return{s:"even",say:"Waiting for final stats"};
   const ps=l.player.split("|").map(n=>b?.[norm(n)]),p=ps.find(Boolean);
+  if(l.stat==="FIRSTTD"){const f=b?.__firstTD,any=Object.values(b||{}).some(x=>statOf(x,"TD")>0);
+   if(fin&&!p)return{s:"check",say:"Not in the box score"};
+   if(f)return l.player.split("|").some(n=>f.startsWith(norm(n)+" "))?{s:"won",say:"Scored first"}:{s:"lost",say:"Someone else scored first"};
+   if(any||(fin&&f==null))return{s:"check",say:"Check who scored first"};
+   return{s:fin?"lost":"even",say:"No TD yet"}}
   if(p?.dnp&&fin)return{s:"push",say:"Didn't play, usually refunded"};
   if(!p&&fin)return{s:"check",say:"Not in the box score"};
   if(fin&&!known(b,l.stat))return{s:"check",say:"Stat not in the feed"};
@@ -1081,6 +1198,7 @@ function need(l,g){
  if(g.s==="won"||g.s==="lost"||g.s==="push"||g.s==="check")return g.say;
  if(l.type==="ml"){const e=events[l.event],n=e[l.pick].name;return e.state==="pre"?`Needs the ${n} to win`:g.say}
  if(l.type==="prop"&&l.stat==="TD")return"Needs a TD";
+ if(l.type==="prop"&&l.stat==="FIRSTTD")return"Needs the first TD";
  if(l.type==="spread"&&g.s==="pre"){const n=Math.floor(Math.abs(l.line))+1;return l.line<0?`Needs to win by ${n}+`:`Can't lose by ${n}+`}
  if(g.s==="pre"&&l.side)return l.side==="over"?`Needs ${Math.floor(+l.line)+1}`:`Must stay under ${l.line}`;
  return g.s==="pre"?"Not started":g.say}
