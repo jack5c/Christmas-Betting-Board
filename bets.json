@@ -800,5 +800,43 @@
     "text": "Spurs -4.5"
    }
   ]
+ },
+ {
+  "id": "jack-2",
+  "friend": "Jack",
+  "date": "2026-12-25",
+  "book": "Bought at 84.8%",
+  "stake": 15,
+  "payout": 17.38,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "ml",
+    "pick": "away",
+    "text": "Spurs to win"
+   }
+  ]
+ },
+ {
+  "id": "jack-3",
+  "friend": "Jack",
+  "date": "2026-12-25",
+  "book": "Bought at 18%",
+  "stake": 5,
+  "payout": 25.27,
+  "bonus": true,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "spread",
+    "pick": "home",
+    "line": 1.5,
+    "text": "Spurs don't win by 2 or more"
+   }
+  ]
  }
 ]

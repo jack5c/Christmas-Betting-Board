@@ -906,6 +906,44 @@ const BETS=[
     "text": "Spurs -4.5"
    }
   ]
+ },
+ {
+  "id": "jack-2",
+  "friend": "Jack",
+  "date": "2026-12-25",
+  "book": "Bought at 84.8%",
+  "stake": 15,
+  "payout": 17.38,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "ml",
+    "pick": "away",
+    "text": "Spurs to win"
+   }
+  ]
+ },
+ {
+  "id": "jack-3",
+  "friend": "Jack",
+  "date": "2026-12-25",
+  "book": "Bought at 18%",
+  "stake": 5,
+  "payout": 25.27,
+  "bonus": true,
+  "legs": [
+   {
+    "league": "nba",
+    "event": "401909097",
+    "game": "SA @ NY",
+    "type": "spread",
+    "pick": "home",
+    "line": 1.5,
+    "text": "Spurs don't win by 2 or more"
+   }
+  ]
  }
 ];
 const API="https://site.api.espn.com/apis/site/v2/sports/";
@@ -915,7 +953,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=
 const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});
 const sign=n=>n>0?"+"+n:""+n,cap=s=>s[0].toUpperCase()+s.slice(1),norm=s=>String(s).normalize("NFD").replace(/[^a-z ]/gi,"").toLowerCase().replace(/ (jr|sr|ii|iii|iv)$/,"").trim();
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,"0")).join("-");
-const VERSION=3,opened=new Set((()=>{try{return JSON.parse(localStorage.getItem("betboard.open"))||[]}catch{return[]}})());
+const VERSION=4,opened=new Set((()=>{try{return JSON.parse(localStorage.getItem("betboard.open"))||[]}catch{return[]}})());
 let bets=BETS,events={},boxes={},day=iso(new Date()),timer,busy=false,failed=0,last=null;
 const days=()=>[...new Set([...bets.map(b=>b.date),iso(new Date())])].sort();
 
@@ -1028,7 +1066,7 @@ function render(){
    tally[s]=(tally[s]||0)+1;
    const hit=gs.filter(g=>g.s==="won").length;
    const on=b.legs.map(l=>events[l.event]?.state==="in"),[,book,odds,boost]=b.book.match(/^(.*?)\s*([+-]\d+)?\s*(boosted)?$/);
-   return`<article class="slip"><div class="top ${s==="won"||s==="lost"?s:TONE[s]||""}"><span class="tag ${s!=="won"&&s!=="lost"&&on.some(Boolean)?"dot":""}">${NAME[s]}</span><small>${b.legs.length>1?`${hit} of ${b.legs.length} hit`:esc(book)}</small><span class="odds ${boost?"boost":""}">${esc(odds||book)}${boost?" boost":""}</span></div>`+
+   return`<article class="slip"><div class="top ${s==="won"||s==="lost"?s:TONE[s]||""}"><span class="tag ${s!=="won"&&s!=="lost"&&on.some(Boolean)?"dot":""}">${NAME[s]}</span><small>${b.legs.length>1?`${hit} of ${b.legs.length} hit`:odds?esc(book):""}</small><span class="odds ${boost?"boost":""}">${esc(odds||book)}${boost?" boost":""}</span></div>`+
    b.legs.map((l,n)=>legRow(l,gs[n])).join("")+
    `<div class="foot"><span>${b.bonus?"Bonus bet":"Bet"}<b>${money(b.stake)}</b></span><span>${s==="push"?"Stake back":s==="won"?"Paid":"To pay"}<b>${s==="push"?money(b.stake):pushed?"Reduced":money(b.payout)}</b></span></div></article>`}).join("");
   const sum=[["won","won"],["good","ahead"],["bad","behind"],["even","in play"],["check","to check"],["push","push"],["pre","upcoming"],["lost","lost"]].filter(([k])=>tally[k]).map(([k,w])=>`<span class="${TONE[k]||""}">${tally[k]} ${w}</span>`).join(", "),isOpen=opened.has(f);
