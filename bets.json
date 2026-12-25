@@ -838,5 +838,24 @@
     "text": "Spurs don't win by 2 or more"
    }
   ]
+ },
+ {
+  "id": "spencer-1",
+  "friend": "Spencer",
+  "date": "2026-12-25",
+  "book": "DraftKings -112",
+  "stake": 10,
+  "payout": 18.92,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "spread",
+    "pick": "away",
+    "line": -3,
+    "text": "Bills -3"
+   }
+  ]
  }
 ]

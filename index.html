@@ -944,6 +944,25 @@ const BETS=[
     "text": "Spurs don't win by 2 or more"
    }
   ]
+ },
+ {
+  "id": "spencer-1",
+  "friend": "Spencer",
+  "date": "2026-12-25",
+  "book": "DraftKings -112",
+  "stake": 10,
+  "payout": 18.92,
+  "legs": [
+   {
+    "league": "nfl",
+    "event": "401873142",
+    "game": "BUF @ DEN",
+    "type": "spread",
+    "pick": "away",
+    "line": -3,
+    "text": "Bills -3"
+   }
+  ]
  }
 ];
 const API="https://site.api.espn.com/apis/site/v2/sports/";
@@ -953,7 +972,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=
 const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2});
 const sign=n=>n>0?"+"+n:""+n,cap=s=>s[0].toUpperCase()+s.slice(1),norm=s=>String(s).normalize("NFD").replace(/[^a-z ]/gi,"").toLowerCase().replace(/ (jr|sr|ii|iii|iv)$/,"").trim();
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,"0")).join("-");
-const VERSION=4,opened=new Set((()=>{try{return JSON.parse(localStorage.getItem("betboard.open"))||[]}catch{return[]}})());
+const VERSION=5,opened=new Set((()=>{try{return JSON.parse(localStorage.getItem("betboard.open"))||[]}catch{return[]}})());
 let bets=BETS,events={},boxes={},day=iso(new Date()),timer,busy=false,failed=0,last=null;
 const days=()=>[...new Set([...bets.map(b=>b.date),iso(new Date())])].sort();
 
@@ -1023,6 +1042,7 @@ function need(l,g){
  if(g.s==="won"||g.s==="lost"||g.s==="push"||g.s==="check")return g.say;
  if(l.type==="ml"){const e=events[l.event],n=e[l.pick].name;return e.state==="pre"?`Needs the ${n} to win`:g.say}
  if(l.type==="prop"&&l.stat==="TD")return"Needs a TD";
+ if(l.type==="spread"&&g.s==="pre"){const n=Math.floor(Math.abs(l.line))+1;return l.line<0?`Needs to win by ${n}+`:`Can't lose by ${n}+`}
  if(g.s==="pre"&&l.side)return l.side==="over"?`Needs ${Math.floor(+l.line)+1}`:`Must stay under ${l.line}`;
  return g.s==="pre"?"Not started":g.say}
 function renderGame(id){
